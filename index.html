@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <title>Soulvale | Вселенная Стеф</title>
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <canvas id="floatingSymbolsCanvas"></canvas>
+
+    <div class="modal-overlay" id="imageModal">
+        <div class="modal-content">
+            <img src="" alt="Увеличенное изображение" class="modal-image" id="modalImage">
+            <div class="modal-close" id="closeModal">×</div>
+        </div>
+    </div>
+
+    <nav class="sidebar">
+        <div class="logo">
+            <div class="logo-text">SOULVALE</div>
+            <div class="logo-symbol" id="themeToggle" title="Сменить тему">⯌</div>
+        </div>
+
+        <ul class="nav-list">
+            <li class="nav-item active" id="navWorld">
+                <div class="nav-icon"><i class="ri-book-open-line"></i></div>
+                <span class="nav-text">World</span>
+            </li>
+            <li class="nav-item" id="navCharacters">
+                <div class="nav-icon"><i class="ri-user-star-line"></i></div>
+                <span class="nav-text">Characters</span>
+            </li>
+            <li class="nav-item" id="navGallery">
+                <div class="nav-icon"><i class="ri-palette-line"></i></div>
+                <span class="nav-text">Arts</span>
+            </li>
+            <li class="nav-item" id="navDetails">
+                <div class="nav-icon"><i class="ri-file-copy-line"></i></div>
+                <span class="nav-text">Details</span>
+            </li>
+            <li class="nav-item" id="navAbout">
+                <div class="nav-icon"><i class="ri-information-line"></i></div>
+                <span class="nav-text">About me</span>
+            </li>
+        </ul>
+
+        <div class="signature-plaque">
+            <span class="plaque-line">
+                <span class="plaque-symbol">✦</span> 
+                Голос — это не просто звук.
+            </span>
+            <span class="plaque-line">
+                Это память, запечатанная в воздухе.
+            </span>
+            
+            <span class="divider-line"></span>
+            
+            <span class="morse-line">---. - ---  - -.--  .. --.- . ---- -..- ..--..</span>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        
+        <section id="universe" class="content-section active">
+            <div class="universe-layout">
+                <div class="universe-text-content">
+                    <h1>SOULVALE</h1>
+                    <p>Добро пожаловать в Soulvale — вселенную, где тени имеют голос, а свет — цену.</p>
+
+                    <div class="info-card">
+                        <h3>⯌ Основные законы</h3>
+                        <ul>
+                            <li><strong>Ничто не исчезает бесследно.</strong> Каждое действие, слово и тень оставляют отпечаток.</li>
+                            <li><strong>Каждая душа имеет свой вес.</strong> Сила измеряется не мощью, а тем, что ты готов нести.</li>
+                            <li><strong>Тишина громче слов.</strong> Истинные ответы скрываются в паузах, а не в речах.</li>
+                        </ul>
+                    </div>
+
+                    <div class="info-card">
+                        <h3>⯌ Мир Soulvale</h3>
+                        <p>Мир, построенный на памяти, непоте и выборе. Исследуя его законы, героев и места, где реальность переплетается с эхом прошлого.</p>
+                    </div>
+
+                    <div class="two-column-grid">
+                        <div class="info-card">
+                            <h3>⯌ Основные силы</h3>
+                            <ul>
+                                <li><strong>Тени</strong> — хранители памяти, они никогда не лгут.</li>
+                                <li><strong>Свет</strong> — иллюзия порядка, за которой скрывается хаос.</li>
+                                <li><strong>Эхо</strong> — отголоски событий, которые ещё не случились.</li>
+                            </ul>
+                        </div>
+                        <div class="info-card">
+                            <h3>⯌ Эпохи</h3>
+                            <ul>
+                                <li><strong>Эпоха Теней</strong> — мир соткан из мрака, души обретают форму.</li>
+                                <li><strong>Век Пробуждения</strong> — рождение света и великое противостояние.</li>
+                                <li><strong>Нынешняя эра</strong> — хрупкое равновесие, которое вот-вот нарушится.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="info-card">
+                        <h3>⯌ Легендарные места</h3>
+                        <ul>
+                            <li><strong>Долина Потерянных Душ</strong> — покой для неприкаянных духов.</li>
+                            <li><strong>Черный Базар</strong> — здесь можно купить всё, даже чужие секреты.</li>
+                            <li><strong>Библиотека Шепотов</strong> — книги говорят только с достойными.</li>
+                            <li><strong>Стеклянная Пустошь</strong> — место, где время течёт вспять.</li>
+                        </ul>
+                    </div>
+
+                    <p style="font-style: italic; opacity: 0.7; margin-top: 20px;">Мир Soulvale продолжает расширяться. Каждый камень, каждая тень хранят историю.</p>
+                </div>
+
+                <aside class="sticky-image-wrapper" onclick="openModal('https://i.pinimg.com/1200x/20/75/a7/2075a7ef8f1489f01d73d874b76c90f1.jpg')">
+                    <img src="https://i.pinimg.com/1200x/20/75/a7/2075a7ef8f1489f01d73d874b76c90f1.jpg" alt="Soulvale Art">
+                </aside>
+
+            </div>
+        </section>
+
+        <section id="characters" class="content-section">
+            <h1>Characters</h1>
+            <p style="opacity: 0.5; font-style: italic;">Раздел в разработке</p>
+        </section>
+
+        <section id="gallery" class="content-section">
+            <h1>Arts</h1>
+            <p style="opacity: 0.5; font-style: italic;">Раздел в разработке</p>
+        </section>
+
+        <section id="details" class="content-section">
+            <h1>Details</h1>
+            <p style="opacity: 0.5; font-style: italic;">Раздел в разработке</p>
+        </section>
+
+        <section id="about" class="content-section">
+            <h1>About me</h1>
+            <p style="opacity: 0.5; font-style: italic;">Раздел в разработке</p>
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,838 @@
+/* ----- КОРНЕВЫЕ ПЕРЕМЕННЫЕ (светлая/тёмная) ----- */
+:root {
+    --bg-color: #ffffff;
+    --text-color: #000000;
+    --accent-color: #000000;
+    --nav-bg: #f0f0f0;
+    --border-color: #cccccc;
+    --sidebar-bg: #ffffff;
+    --gallery-bg: #f5f5f5;
+    --gallery-hover-bg: #e8e8e8;
+    --h2-color: #444;
+    --gallery-text: #666;
+    --glow-color: rgba(0, 0, 0, 0.5);
+    --font-main: 'Courier New', Courier, monospace;
+    --canvas-opacity: 0.3;
+    --overlay-bg: rgba(0, 0, 0, 0.9);
+    --scrollbar-track: #f0f0f0;
+    --scrollbar-thumb: #cccccc;
+    --scrollbar-thumb-hover: #999999;
+    --card-bg: #f9f9f9;
+    --card-shadow: rgba(0,0,0,0.08);
+    --signature-bg: rgba(255, 255, 255, 0.85);
+    --signature-border: #cccccc;
+    --signature-shadow: rgba(0, 0, 0, 0.1);
+    --signature-text: #000000;
+    --morse-color: rgba(0, 0, 0, 0.25);
+    --divider-color: rgba(0, 0, 0, 0.15);
+    --sidebar-width: 340px;
+    --main-padding: 36px;
+    --nav-gap: 14px;
+}
+[data-theme="dark"] {
+    --bg-color: #050505;
+    --text-color: #ffffff;
+    --accent-color: #ffffff;
+    --nav-bg: #1a1a1a;
+    --border-color: #333333;
+    --sidebar-bg: #000000;
+    --gallery-bg: #222222;
+    --gallery-hover-bg: #333333;
+    --h2-color: #aaa;
+    --gallery-text: #555;
+    --glow-color: rgba(255, 255, 255, 0.6);
+    --canvas-opacity: 0.15;
+    --overlay-bg: rgba(0, 0, 0, 0.95);
+    --scrollbar-track: #1a1a1a;
+    --scrollbar-thumb: #444444;
+    --scrollbar-thumb-hover: #666666;
+    --card-bg: #121212;
+    --card-shadow: rgba(255,255,255,0.05);
+    --signature-bg: rgba(20, 20, 20, 0.9);
+    --signature-border: #333333;
+    --signature-shadow: rgba(0, 0, 0, 0.6);
+    --signature-text: #ffffff;
+    --morse-color: rgba(255, 255, 255, 0.2);
+    --divider-color: rgba(255, 255, 255, 0.12);
+}
+
+/* ----- БАЗОВЫЕ СТИЛИ ----- */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+::-webkit-scrollbar {
+    width: 12px;
+    background-color: transparent;
+}
+::-webkit-scrollbar-track {
+    background: var(--scrollbar-track);
+    border-left: 1px solid var(--border-color);
+}
+::-webkit-scrollbar-thumb {
+    background: var(--scrollbar-thumb);
+    border: 2px solid var(--scrollbar-track);
+    border-radius: 8px;
+    transition: background 0.3s ease;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: var(--scrollbar-thumb-hover);
+}
+* {
+    scrollbar-width: thin;
+    scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: var(--font-main);
+    display: flex;
+    min-height: 100vh;
+    overflow-x: hidden;
+    transition: background-color 0.3s ease, color 0.3s ease;
+    position: relative;
+}
+#floatingSymbolsCanvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 50;
+    opacity: var(--canvas-opacity);
+    transition: opacity 0.3s ease;
+}
+
+/* ----- САЙДБАР (адаптивная ширина) ----- */
+.sidebar {
+    width: var(--sidebar-width);
+    min-width: var(--sidebar-width);
+    height: 100vh;
+    background-color: var(--sidebar-bg);
+    border-right: 1px solid var(--border-color);
+    display: flex;
+    flex-direction: column;
+    padding: 32px 24px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    transition: background-color 0.3s ease, border-color 0.3s ease, width 0.2s ease, min-width 0.2s ease;
+    overflow-y: auto;
+    flex-shrink: 0;
+}
+
+.logo {
+    text-align: center;
+    padding: 10px 0 30px 0;
+    border-bottom: 1px solid var(--border-color);
+    margin-bottom: 32px;
+    transition: border-color 0.3s ease;
+}
+
+.logo-text {
+    font-size: 36px;
+    font-weight: bold;
+    letter-spacing: 5px;
+    color: var(--text-color);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+    transition: color 0.3s ease;
+    word-break: break-word;
+}
+
+.logo-symbol {
+    font-size: 30px;
+    color: var(--text-color);
+    cursor: pointer;
+    user-select: none;
+    display: inline-block;
+    text-shadow: 
+        0 0 10px var(--glow-color),
+        0 0 20px var(--glow-color),
+        0 0 30px var(--glow-color),
+        0 0 40px var(--glow-color);
+    animation: 
+        glowPulse 2s ease-in-out infinite,
+        rotateSlow 8s linear infinite;
+    transition: transform 0.3s ease;
+}
+
+@keyframes glowPulse {
+    0%, 100% {
+        opacity: 1;
+        text-shadow: 
+            0 0 10px var(--glow-color),
+            0 0 20px var(--glow-color),
+            0 0 30px var(--glow-color),
+            0 0 40px var(--glow-color);
+        transform: scale(1);
+    }
+    50% {
+        opacity: 0.85;
+        text-shadow: 
+            0 0 5px var(--glow-color),
+            0 0 10px var(--glow-color),
+            0 0 15px var(--glow-color),
+            0 0 20px var(--glow-color);
+        transform: scale(0.95);
+    }
+}
+
+@keyframes rotateSlow {
+    from { transform: rotate(0deg) scale(1); }
+    25% { transform: rotate(5deg) scale(1); }
+    75% { transform: rotate(-5deg) scale(1); }
+    to { transform: rotate(0deg) scale(1); }
+}
+
+.logo-symbol:hover {
+    animation-play-state: paused;
+    transform: scale(1.15);
+    text-shadow: 
+        0 0 20px var(--glow-color),
+        0 0 40px var(--glow-color),
+        0 0 60px var(--glow-color),
+        0 0 80px var(--glow-color),
+        0 0 100px var(--glow-color);
+}
+
+.nav-list {
+    list-style: none;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: var(--nav-gap);
+    flex: 1;
+}
+
+.nav-item {
+    width: 100%;
+    min-height: 56px;
+    background-color: var(--nav-bg);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    padding: 0 20px;
+    cursor: default;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    color: var(--text-color);
+    gap: 16px;
+    border: 1px solid transparent;
+    pointer-events: none;
+}
+
+.nav-icon {
+    font-size: 28px;
+    min-width: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-color);
+    transition: color 0.3s ease;
+}
+
+.nav-text {
+    font-size: 17px;
+    font-weight: bold;
+    white-space: nowrap;
+    opacity: 1;
+}
+
+.nav-item:hover {
+    background-color: var(--accent-color);
+    color: var(--bg-color);
+    transform: translateX(5px);
+    border-color: var(--text-color);
+}
+.nav-item:hover .nav-icon {
+    color: var(--bg-color);
+}
+.nav-item.active {
+    background-color: var(--accent-color);
+    color: var(--bg-color);
+    border-color: var(--text-color);
+    pointer-events: none;
+}
+.nav-item.active .nav-icon {
+    color: var(--bg-color);
+}
+
+.signature-plaque {
+    margin-top: 24px;
+    padding: 16px 18px;
+    background: var(--signature-bg);
+    backdrop-filter: blur(4px);
+    border: 1px solid var(--signature-border);
+    border-radius: 12px;
+    box-shadow: 0 4px 16px var(--signature-shadow);
+    transition: background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    font-family: var(--font-main);
+    color: var(--signature-text);
+    width: 100%;
+    text-align: left;
+    position: relative;
+}
+
+.signature-plaque .plaque-line {
+    display: block;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    letter-spacing: 0.3px;
+    font-weight: 400;
+}
+
+.signature-plaque .plaque-line:first-child {
+    font-weight: 600;
+}
+.signature-plaque .plaque-line:last-child {
+    font-style: italic;
+    opacity: 0.9;
+    margin-top: 2px;
+}
+.signature-plaque .plaque-symbol {
+    display: inline-block;
+    margin-right: 6px;
+    font-size: 1.1rem;
+}
+.signature-plaque .divider-line {
+    display: block;
+    width: 100%;
+    height: 1px;
+    background: var(--divider-color);
+    margin: 6px 0 4px 0;
+    transition: background 0.3s ease;
+}
+.signature-plaque .morse-line {
+    display: block;
+    font-size: 0.6rem;
+    letter-spacing: 1.8px;
+    color: var(--morse-color);
+    font-weight: 300;
+    opacity: 0.6;
+    transition: color 0.3s ease;
+    font-family: 'Courier New', Courier, monospace;
+    text-align: left;
+    word-break: break-all;
+}
+
+/* ----- ОСНОВНОЙ КОНТЕНТ ----- */
+.main-content {
+    flex: 1;
+    padding: var(--main-padding);
+    max-width: 1400px;
+    position: relative;
+    z-index: 60;
+    min-width: 0;
+}
+.content-section {
+    display: none;
+    animation: fadeIn 0.8s ease;
+}
+.content-section.active {
+    display: block;
+}
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+h1 {
+    font-size: 2.6rem;
+    border-bottom: 2px solid var(--text-color);
+    padding-bottom: 8px;
+    margin-bottom: 24px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    transition: border-color 0.3s ease;
+    word-break: break-word;
+}
+
+h2 {
+    font-size: 1.4rem;
+    margin-top: 20px;
+    margin-bottom: 10px;
+    color: var(--h2-color);
+    transition: color 0.3s ease;
+}
+
+p {
+    line-height: 1.6;
+    margin-bottom: 18px;
+    font-size: 1.05rem;
+}
+.info-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    padding: 20px 24px;
+    margin: 20px 0;
+    box-shadow: 0 6px 14px var(--card-shadow);
+    transition: 0.25s;
+}
+.info-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--text-color);
+}
+.info-card h3 {
+    font-size: 1.3rem;
+    margin-bottom: 10px;
+    letter-spacing: 0.5px;
+}
+.info-card p {
+    font-size: 1rem;
+    opacity: 0.9;
+    margin-bottom: 6px;
+}
+.info-card ul {
+    list-style: none;
+    padding-left: 0;
+}
+.info-card ul li {
+    padding-left: 22px;
+    position: relative;
+    margin-bottom: 8px;
+    line-height: 1.5;
+}
+.info-card ul li::before {
+    content: "⯌";
+    position: absolute;
+    left: 0;
+    color: var(--text-color);
+    opacity: 0.6;
+}
+
+.two-column-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin: 16px 0;
+}
+
+.universe-layout {
+    display: grid;
+    grid-template-columns: 1fr 360px;
+    gap: 32px;
+    align-items: start;
+}
+
+.sticky-image-wrapper {
+    position: sticky;
+    top: 40px;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid var(--border-color);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    cursor: pointer;
+    transition: transform 0.3s ease, border-color 0.3s ease;
+}
+.sticky-image-wrapper:hover {
+    transform: translateY(-4px);
+    border-color: var(--text-color);
+}
+.sticky-image-wrapper img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* ----- МОДАЛЬНОЕ ОКНО ----- */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: var(--overlay-bg);
+    z-index: 1000;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    backdrop-filter: blur(5px);
+}
+.modal-overlay.active {
+    display: flex;
+}
+.modal-content {
+    max-width: 90vw;
+    max-height: 90vh;
+    position: relative;
+    animation: zoomIn 0.3s ease;
+}
+@keyframes zoomIn {
+    from { opacity: 0; transform: scale(0.9); }
+    to { opacity: 1; transform: scale(1); }
+}
+.modal-image {
+    width: 100%;
+    height: auto;
+    max-height: 90vh;
+    object-fit: contain;
+    border: 2px solid var(--border-color);
+    border-radius: 4px;
+}
+.modal-close {
+    position: absolute;
+    top: -45px;
+    right: -45px;
+    color: white;
+    font-size: 28px;
+    font-weight: 300;
+    cursor: pointer;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0, 0, 0, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 8px;
+    transition: all 0.2s ease;
+    line-height: 1;
+    font-family: Arial, sans-serif;
+}
+.modal-close:hover {
+    background: rgba(255, 255, 255, 0.2);
+    border-color: rgba(255, 255, 255, 0.8);
+    transform: scale(1.1);
+}
+
+/* ----- АДАПТИВНОСТЬ (mobile first) ----- */
+
+/* 320px — 425px (маленькие телефоны) */
+@media (max-width: 425px) {
+    :root {
+        --sidebar-width: 100%;
+        --main-padding: 16px;
+        --nav-gap: 10px;
+    }
+    body {
+        flex-direction: column;
+    }
+    .sidebar {
+        height: auto;
+        position: relative;
+        padding: 16px 14px;
+        border-right: none;
+        border-bottom: 1px solid var(--border-color);
+        min-width: unset;
+        width: 100%;
+        overflow-y: visible;
+    }
+    .logo {
+        padding: 4px 0 16px 0;
+        margin-bottom: 16px;
+    }
+    .logo-text {
+        font-size: 26px;
+        letter-spacing: 3px;
+    }
+    .logo-symbol {
+        font-size: 26px;
+    }
+    .nav-list {
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 8px;
+    }
+    .nav-item {
+        min-height: 44px;
+        flex: 1 0 auto;
+        min-width: 70px;
+        justify-content: center;
+        padding: 0 12px;
+        gap: 8px;
+        border-radius: 10px;
+    }
+    .nav-icon {
+        font-size: 22px;
+        min-width: 24px;
+    }
+    .nav-text {
+        font-size: 14px;
+        white-space: nowrap;
+    }
+    .nav-item:hover {
+        transform: none;
+    }
+    .signature-plaque {
+        margin-top: 16px;
+        padding: 12px 14px;
+    }
+    .signature-plaque .plaque-line {
+        font-size: 0.85rem;
+    }
+    .signature-plaque .morse-line {
+        font-size: 0.5rem;
+        letter-spacing: 1.2px;
+    }
+    .main-content {
+        padding: var(--main-padding);
+    }
+    h1 {
+        font-size: 2rem;
+    }
+    .two-column-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+    .universe-layout {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+    .sticky-image-wrapper {
+        position: static;
+        margin: 0 auto;
+        max-width: 100%;
+    }
+    .info-card {
+        padding: 16px 18px;
+    }
+    .modal-close {
+        top: -40px;
+        right: 0px;
+        width: 36px;
+        height: 36px;
+        font-size: 24px;
+    }
+    .modal-content {
+        max-width: 95vw;
+    }
+}
+
+/* 426px — 767px (планшеты-вертикаль, большие телефоны) */
+@media (min-width: 426px) and (max-width: 767px) {
+    :root {
+        --sidebar-width: 100%;
+        --main-padding: 24px;
+        --nav-gap: 12px;
+    }
+    body {
+        flex-direction: column;
+    }
+    .sidebar {
+        height: auto;
+        position: relative;
+        padding: 20px 20px;
+        border-right: none;
+        border-bottom: 1px solid var(--border-color);
+        min-width: unset;
+        width: 100%;
+        overflow-y: visible;
+    }
+    .logo {
+        padding: 6px 0 20px 0;
+        margin-bottom: 20px;
+    }
+    .logo-text {
+        font-size: 30px;
+        letter-spacing: 4px;
+    }
+    .logo-symbol {
+        font-size: 28px;
+    }
+    .nav-list {
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+    }
+    .nav-item {
+        min-height: 50px;
+        flex: 1 0 auto;
+        min-width: 90px;
+        justify-content: center;
+        padding: 0 16px;
+        gap: 12px;
+    }
+    .nav-text {
+        font-size: 16px;
+    }
+    .nav-icon {
+        font-size: 26px;
+    }
+    .nav-item:hover {
+        transform: none;
+    }
+    .signature-plaque {
+        margin-top: 18px;
+        padding: 14px 18px;
+    }
+    .signature-plaque .plaque-line {
+        font-size: 0.9rem;
+    }
+    .main-content {
+        padding: var(--main-padding);
+    }
+    h1 {
+        font-size: 2.2rem;
+    }
+    .two-column-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+    .universe-layout {
+        grid-template-columns: 1fr;
+        gap: 24px;
+    }
+    .sticky-image-wrapper {
+        position: static;
+        max-width: 380px;
+        margin: 0 auto;
+    }
+    .modal-close {
+        top: -40px;
+        right: 0px;
+    }
+}
+
+/* 768px — 1023px (планшеты-горизонталь, маленькие ноутбуки) */
+@media (min-width: 768px) and (max-width: 1023px) {
+    :root {
+        --sidebar-width: 260px;
+        --main-padding: 28px;
+        --nav-gap: 12px;
+    }
+    .sidebar {
+        padding: 24px 18px;
+    }
+    .logo-text {
+        font-size: 28px;
+        letter-spacing: 3px;
+    }
+    .logo-symbol {
+        font-size: 26px;
+    }
+    .logo {
+        padding: 6px 0 20px 0;
+        margin-bottom: 24px;
+    }
+    .nav-item {
+        min-height: 48px;
+        padding: 0 14px;
+        gap: 12px;
+    }
+    .nav-icon {
+        font-size: 24px;
+        min-width: 26px;
+    }
+    .nav-text {
+        font-size: 15px;
+    }
+    .signature-plaque {
+        padding: 14px 16px;
+    }
+    .signature-plaque .plaque-line {
+        font-size: 0.85rem;
+    }
+    .signature-plaque .morse-line {
+        font-size: 0.55rem;
+    }
+    .main-content {
+        padding: var(--main-padding);
+    }
+    h1 {
+        font-size: 2.4rem;
+    }
+    .universe-layout {
+        grid-template-columns: 1fr 280px;
+        gap: 28px;
+    }
+    .two-column-grid {
+        gap: 16px;
+    }
+    .sticky-image-wrapper {
+        top: 30px;
+    }
+}
+
+/* 1024px — 1440px (десктопы) — базовые стили уже оптимальны, делаем небольшие улучшения */
+@media (min-width: 1024px) and (max-width: 1440px) {
+    :root {
+        --sidebar-width: 320px;
+        --main-padding: 36px;
+        --nav-gap: 14px;
+    }
+    .sidebar {
+        padding: 32px 24px;
+    }
+    .logo-text {
+        font-size: 34px;
+    }
+    .logo-symbol {
+        font-size: 30px;
+    }
+    .nav-item {
+        min-height: 60px;
+        padding: 0 22px;
+    }
+    .nav-text {
+        font-size: 17px;
+    }
+    .universe-layout {
+        grid-template-columns: 1fr 340px;
+        gap: 32px;
+    }
+    .main-content {
+        padding: var(--main-padding);
+    }
+}
+
+/* 1441px+ (большие экраны) — оставляем как есть, но можно слегка расширить */
+@media (min-width: 1441px) {
+    :root {
+        --sidebar-width: 380px;
+        --main-padding: 48px;
+    }
+    .main-content {
+        max-width: 1600px;
+        margin: 0 auto;
+    }
+    .universe-layout {
+        grid-template-columns: 1fr 420px;
+        gap: 48px;
+    }
+}
+
+/* мелкие правки для очень узких экранов (меньше 320) */
+@media (max-width: 319px) {
+    :root {
+        --main-padding: 10px;
+    }
+    .nav-item {
+        min-width: 60px;
+        padding: 0 6px;
+        gap: 4px;
+    }
+    .nav-text {
+        font-size: 11px;
+    }
+    .nav-icon {
+        font-size: 18px;
+        min-width: 20px;
+    }
+    .logo-text {
+        font-size: 20px;
+        letter-spacing: 2px;
+    }
+    .logo-symbol {
+        font-size: 20px;
+    }
+    h1 {
+        font-size: 1.6rem;
+    }
+    .info-card {
+        padding: 12px 14px;
+    }
+    .signature-plaque .plaque-line {
+        font-size: 0.75rem;
+    }
+    .modal-close {
+        top: -32px;
+        right: 0;
+        width: 30px;
+        height: 30px;
+        font-size: 20px;
+    }
+}
